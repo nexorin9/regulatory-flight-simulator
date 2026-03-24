@@ -1,0 +1,183 @@
+# Regulatory Knowledge Base
+# 示例知识库文件
+
+# 监管文件列表
+regulatory_documents:
+  - name: "医疗机构管理条例"
+    type: "行政法规"
+    year: 1994
+    relevance:
+      - "医疗机构设置审批"
+      - "执业许可"
+      - "监督管理"
+      - "处罚"
+
+  - name: "医疗质量管理办法"
+    type: "部门规章"
+    year: 2016
+    relevance:
+      - "医疗质量管理"
+      - "核心制度"
+      - "不良事件"
+      - "持续改进"
+
+  - name: "病历书写基本规范"
+    type: "部门规章"
+    year: 2010
+    relevance:
+      - "病历书写"
+      - "客观真实"
+      - "及时完整"
+      - "修改规范"
+
+  - name: "国家卫生健康委飞行检查工作细则"
+    type: "规范性文件"
+    year: 2020
+    relevance:
+      - "飞行检查"
+      - "检查程序"
+      - "证据固定"
+      - "结果处理"
+
+  - name: "医疗保障基金使用监督管理条例"
+    type: "行政法规"
+    year: 2021
+    relevance:
+      - "医保基金"
+      - "欺诈骗保"
+      - "定点管理"
+      - "结算规范"
+
+  - name: "DRG/DIP 支付方式改革配套文件"
+    type: "规范性文件"
+    year: 2021
+    relevance:
+      - "医保支付"
+      - "DRG"
+      - "DIP"
+      - "分组器"
+      - "结算"
+
+  - name: "医院等级评审标准"
+    type: "规范性文件"
+    year: 2022
+    relevance:
+      - "等级评审"
+      - "评审指标"
+      - "持续改进"
+      - "Quality and Safety"
+
+  - name: "医疗技术临床应用管理办法"
+    type: "部门规章"
+    year: 2018
+    relevance:
+      - "技术准入"
+      - "限制类技术"
+      - "备案管理"
+      - "伦理审查"
+
+# 常见问题清单
+common_issues:
+  - category: "药品管理"
+    issue_type: "处方管理"
+    question: "是否存在未按照处方管理办法开具处方的情况？"
+    regulation_basis: "《处方管理办法》第X条"
+    risk_level: "中风险"
+
+  - category: "药品管理"
+    issue_type: "抗菌药物使用"
+    question: "抗菌药物分级管理是否落实？是否存在超权限使用情况？"
+    regulation_basis: "《抗菌药物临床应用管理办法》第X条"
+    risk_level: "高风险"
+
+  - category: "医保结算"
+    issue_type: "欺诈骗保"
+    question: "是否存在虚假住院、挂床住院等欺诈骗保行为？"
+    regulation_basis: "《医疗保障基金使用监督管理条例》第X条"
+    risk_level: "严重风险"
+
+  - category: "医保结算"
+    issue_type: "超标准收费"
+    question: "是否存在分解收费、重复收费、超标准收费等问题？"
+    regulation_basis: "《医疗保障基金使用监督管理条例》第X条"
+    risk_level: "高风险"
+
+  - category: "病历质量"
+    issue_type: "文书书写"
+    question: "病历书写是否及时、客观、真实、准确、完整、规范？"
+    regulation_basis: "《病历书写基本规范》第X条"
+    risk_level: "中风险"
+
+  - category: "病历质量"
+    issue_type: "核心制度"
+    question: "医疗质量安全核心制度是否落实到位？"
+    regulation_basis: "《医疗质量管理办法》第X条"
+    risk_level: "高风险"
+
+  - category: "人员资质"
+    issue_type: "执业准入"
+    question: "医务人员是否持有有效执业证书？是否存在无证行医情况？"
+    regulation_basis: "《医疗机构管理条例》第X条"
+    risk_level: "严重风险"
+
+  - category: "技术准入"
+    issue_type: "限制类技术"
+    question: "限制类技术是否按规定备案？人员授权是否符合要求？"
+    regulation_basis: "《医疗技术临床应用管理办法》第X条"
+    risk_level: "高风险"
+
+# 风险等级定义
+risk_definitions:
+  low:
+    description: "一般性不符合，轻微违规"
+    actions:
+      - "提醒注意"
+      - "限期整改"
+  medium:
+    description: "较严重的不符合，较多违规"
+    actions:
+      - "下达整改通知书"
+      - "跟踪复查"
+  high:
+    description: "可能导致处罚的严重违规"
+    actions:
+      - "立案调查"
+      - "依法处罚"
+      - "全省通报"
+  critical:
+    description: "涉及欺诈骗保、重大医疗事故隐患"
+    actions:
+      - "立即叫停"
+      - "移送司法"
+      - "悬赏举报"
+      - "媒体曝光"
+
+# 检查重点清单
+check_focus:
+  - name: "药品管理与处方合规"
+    key_indicators:
+      - "处方合格率"
+      - "抗菌药物使用率"
+      - "静脉输液比例"
+      - "超说明书用药率"
+
+  - name: "病历书写质量与内涵"
+    key_indicators:
+      - "病历甲级率"
+      - "核心制度落实率"
+      - "手术安全核查率"
+      - "不良事件上报率"
+
+  - name: "医保基金使用规范"
+    key_indicators:
+      - "医保结算合规率"
+      - "DRG/DIP 分组准确率"
+      - "超支病例占比"
+      - "高编码高成本病例占比"
+
+  - name: "医疗质量安全核心制度"
+    key_indicators:
+      - "三级查房落实率"
+      - "手术分级管理率"
+      - "危急值报告率"
+      - "死亡病例讨论率"

@@ -1,0 +1,228 @@
+# 问题模板配置
+# 用于生成常见检查问题的模板
+
+# 常见检查类别模板
+categories:
+  - name: "药品管理"
+    description: "药品采购、储存、使用相关检查"
+    templates:
+      - id: "PHARM_001"
+        question: "药品采购是否严格执行两票制和药品购进索证索票制度？"
+        category: "药品管理"
+        regulation_basis: "《药品管理法》第X条"
+        risk_level: "中风险"
+        followups:
+          - "请提供最近三个月的药品采购台账"
+          - "是否有药品供应商资质档案？"
+
+      - id: "PHARM_002"
+        question: "麻醉药品和精神药品是否按照"五专"（专柜加锁、专人负责、专用处方、专用账册、专用仪器）管理？"
+        category: "药品管理"
+        regulation_basis: "《麻醉药品和精神药品管理条例》第X条"
+        risk_level: "严重风险"
+        followups:
+          - "请演示麻醉药品的领用流程"
+          - "是否有定期巡查记录？"
+
+      - id: "PHARM_003"
+        question: "抗菌药物分级管理是否落实？是否有超权限使用情况？"
+        category: "药品管理"
+        regulation_basis: "《抗菌药物临床应用管理办法》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供抗菌药物分级管理目录"
+          - "是否有超权限使用抗菌药物的处方？"
+
+      - id: "PHARM_004"
+        question: "高值耗材是否建立进销存管理制度？是否做到全程可追溯？"
+        category: "药品管理"
+        regulation_basis: "《医疗器械使用质量监督管理办法》第X条"
+        risk_level: "中风险"
+        followups:
+          - "请提供高值耗材的采购、入库、使用记录"
+          - "是否有耗材不良事件监测记录？"
+
+  - name: "病历质控"
+    description: "病历书写、质控相关检查"
+    templates:
+      - id: "MEDREC_001"
+        question: "病历是否在规定时间内完成？是否存在术后 24 小时内补记录的情况？"
+        category: "病历质控"
+        regulation_basis: "《病历书写基本规范》第X条"
+        risk_level: "中风险"
+        followups:
+          - "请提供近一周的手术患者病历"
+          - "是否有病历质控记录？"
+
+      - id: "MEDREC_002"
+        question: "三级查房制度是否落实？主治医师、副主任医师、主任医师查房频次是否符合要求？"
+        category: "病历质控"
+        regulation_basis: "《医疗质量管理办法》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供近一个月的查房记录"
+          - "查房记录是否体现上级医师指导意见？"
+
+      - id: "MEDREC_003"
+        question: "手术安全核查制度是否严格执行？三方核查表是否完整签署？"
+        category: "病历质控"
+        regulation_basis: "《医疗质量安全核心制度要点》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供近期手术的安全核查表"
+          - "是否有手术安全核查缺失的情况？"
+
+      - id: "MEDREC_004"
+        question: " 是否落实？病历甲级率是否达到要求（90%以上）？"
+        category: "病历质控"
+        regulation_basis: "《医疗机构病历管理规定》第X条"
+        risk_level: "中风险"
+        followups:
+          - "请提供近三个月的病历质控报告"
+          - "乙级、丙级病历存在的主要问题是什么？"
+
+  - name: "医保结算"
+    description: "医保基金使用、结算相关检查"
+    templates:
+      - id: "INSURANCE_001"
+        question: "是否存在虚假住院、挂床住院等欺诈骗保行为？"
+        category: "医保结算"
+        regulation_basis: "《医疗保障基金使用监督管理条例》第X条"
+        risk_level: "严重风险"
+        followups:
+          - "请提供近期住院患者的ةً
+          - "是否有患者反映挂床住院的情况？"
+
+      - id: "INSURANCE_002"
+        question: "是否存在分解收费、重复收费、超标准收费等问题？"
+        category: "医保结算"
+        regulation_basis: "《医疗保障基金使用监督管理条例》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供近一个月的医保结算清单"
+          - "收费系统是否有自动审核功能？"
+
+      - id: "INSURANCE_003"
+        question: "DRG/DIP 分组是否准确？是否存在高编码、高套分组等行为？"
+        category: "医保结算"
+        regulation_basis: "DRG/DIP 支付方式改革相关文件"
+        risk_level: "严重风险"
+        followups:
+          - "请提供近三个月的 DRG/DIP 分组结果"
+          - "是否有调.ref.case？"
+
+      - id: "INSURANCE_004"
+        question: "医保基金支出是否符合控制目标？是否存在超支过多且无合理解释的情况？"
+        category: "医保结算"
+        regulation_basis: "医保基金预算管理规定"
+        risk_level: "中风险"
+        followups:
+          - "请提供医保基金支出分析报告"
+          - "超支原因是什么？采取了什么措施？"
+
+  - name: "人员资质"
+    description: "医务人员资质、执业相关检查"
+    templates:
+      - id: "STAFF_001"
+        question: "医务人员是否持有有效执业证书？是否存在无证行医情况？"
+        category: "人员资质"
+        regulation_basis: "《医疗机构管理条例》第X条"
+        risk_level: "严重风险"
+        followups:
+          - "请提供医务人员执业注册名单"
+          - "是否有定期核查执业资质的制度？"
+
+      - id: "STAFF_002"
+        question: "处方权、手术授权是否按照规定进行？是否有超授权范围执业的情况？"
+        category: "人员资质"
+        regulation_basis: "《执业医师法》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供处方权和手术授权文件"
+          - "是否有未授权人员开具处方或手术的记录？"
+
+      - id: "STAFF_003"
+        question: "进修生、实习生是否在带教医师指导下开展诊疗活动？是否存在独立执业情况？"
+        category: "人员资质"
+        regulation_basis: "《医学教育规定》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供进修生、实习生名单及带教安排"
+          - "是否有进修生、实习生独立签署医疗文书的情况？"
+
+  - name: "技术准入"
+    description: "医疗技术临床应用相关检查"
+    templates:
+      - id: "TECH_001"
+        question: "限制类技术是否按规定备案？人员授权是否符合要求？"
+        category: "技术准入"
+        regulation_basis: "《医疗技术临床应用管理办法》第X条"
+        risk_level: "严重风险"
+        followups:
+          - "请提供限制类技术备案文件"
+          - "是否有未经备案开展限制类技术的情况？"
+
+      - id: "TECH_002"
+        question: "新技术、新项目是否按照规定开展临床试验或应用？是否有伦理审查记录？"
+        category: "技术准入"
+        regulation_basis: "《涉及人的生物医学研究伦理审查办法》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供新技术、新项目的伦理审查批件"
+          - "是否取得患者知情同意？"
+
+      - id: "TECH_003"
+        question: "大型医用设备使用是否持有使用证书？操作人员是否取得相应资质？"
+        category: "技术准入"
+        regulation_basis: "《大型医用设备配置与使用管理办法》第X条"
+        risk_level: "高风险"
+        followups:
+          - "请提供大型医用设备使用证书"
+          - "操作人员是否持证上岗？"
+
+# 回答模板
+answer_templates:
+  - category: "药品管理"
+    patterns:
+      - keyword: "正常"
+        response: "我们严格执行药品管理制度，所有药品采购、储存、使用均符合规定。"
+      - keyword: "不规范"
+        response: "我们正在整改，已制定整改措施，预计在 X 月 X 日前完成。"
+      - keyword: "问题"
+        response: "对此我们深感震惊，立即开展自查，并接受监督检查。"
+
+  - category: "病历质控"
+    patterns:
+      - keyword: "甲级"
+        response: "我院病历甲级率一直保持在 X% 以上，不断改进病历质量。"
+      - keyword: "缺陷"
+        response: "我们已建立病历质量持续改进机制，定期开展质控活动。"
+      - keyword: "整改"
+        response: "针对发现的问题，我们已制定整改方案，并落实到科室和个人。"
+
+  - category: "医保结算"
+    patterns:
+      - keyword: "合规"
+        response: "我们高度重视医保基金使用合规性，定期开展内部审计。"
+      - keyword: "误收"
+        response: "如存在误收情况，我们将立即整改并退还多收款项。"
+      - keyword: "管理"
+        response: "我们正在加强医保结算管理，完善内部审核机制。"
+
+  - category: "人员资质"
+    patterns:
+      - keyword: "齐全"
+        response: "所有医务人员均持有有效执业证书，资质齐全。"
+      - keyword: "核查"
+        response: "我们已建立定期核查制度，确保医务人员资质符合要求。"
+      - keyword: "培训"
+        response: "我们已安排相关人员参加资质培训，尽快取得相应资格。"
+
+  - category: "技术准入"
+    patterns:
+      - keyword: "备案"
+        response: "所有限制类技术均已按规定备案，人员授权符合要求。"
+      - keyword: "审查"
+        response: "我们严格执行技术准入审查制度，确保技术安全可控。"
+      - keyword: "规范"
+        response: "我们按照技术规范开展临床应用，保障医疗质量和安全。"

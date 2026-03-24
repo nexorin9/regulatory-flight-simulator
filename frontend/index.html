@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>监管飞行检查模拟器 - Regulatory Flight Simulator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: #e8ebff;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .upload-hint {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a6fd6;
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .question-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.3s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .question-id {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .question-risk {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .risk-medium {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .risk-high {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .risk-critical {
+            background: #fbeded;
+            color: #b71c1c;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .question-regulation {
+            font-size: 13px;
+            color: #666;
+            background: #f5f5f5;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .answer-form {
+            margin-top: 16px;
+            display: none;
+        }
+
+        .answer-form.show {
+            display: block;
+        }
+
+        .answer-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .answer-form .btn {
+            margin-top: 12px;
+            float: right;
+        }
+
+        .answer-form::after {
+            content: '';
+            display: table;
+            clear: both;
+        }
+
+        .report-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .summary-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .summary-item .label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .summary-item .value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .report-section {
+            display: none;
+        }
+
+        .report-section.active {
+            display: block;
+        }
+
+        .status-bar {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-bar.info {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-bar.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: white;
+            border-top: 2px solid #667eea;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .recommendations {
+            background: #fff8e1;
+            border-left: 4px solid #fbc02d;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .recommendations h3 {
+            color: #f57f17;
+            margin-bottom: 12px;
+        }
+
+        .recommendations ul {
+            padding-left: 24px;
+        }
+
+        .recommendations li {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        .followup-container {
+            margin-top: 16px;
+            padding: 12px;
+            background: #f8f9ff;
+            border-radius: 6px;
+        }
+
+        .followup-question {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .followup-question:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>监管飞行检查模拟器</h1>
+                <p class="subtitle">Regulatory Flight Simulator</p>
+            </div>
+            <div style="text-align: right;">
+                <a href="/docs" target="_blank" class="btn btn-secondary">API 文档</a>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div id="statusBar" class="status-bar info hidden">
+            <span id="statusMessage">准备就绪</span>
+            <span id="statusDetail"></span>
+        </div>
+
+        <!-- Step 1: Upload Data -->
+        <div id="stepUpload" class="card">
+            <h2>上传医院数据</h2>
+            <div id="uploadArea" class="upload-area">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">点击或拖拽文件到此处</div>
+                <div class="upload-hint">支持 Excel (.xlsx) 和 JSON (.json) 格式</div>
+                <input type="file" id="fileInput" class="file-input" accept=".xlsx,.json">
+                <button class="btn" style="margin-top: 16px;">选择文件</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Inspection Result -->
+        <div id="stepResult" class="card hidden">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('questions')">检查问题</button>
+                <button class="tab" onclick="switchTab('report')">检查报告</button>
+            </div>
+
+            <!-- Questions Tab -->
+            <div id="tabQuestions" class="tab-content active">
+                <div class="report-summary" id="reportSummary" style="display: none;">
+                    <div class="summary-item">
+                        <div class="label">医院名称</div>
+                        <div class="value" id="summaryHospitalName">-</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">问题数量</div>
+                        <div class="value" id="summaryQuestionCount">0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">总体风险评分</div>
+                        <div class="value" id="summaryRiskScore">0</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar" id="progressBar" style="display: none;">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+
+                <div id="loadingSection" style="text-align: center; padding: 40px 0;">
+                    <div class="loading-spinner" id="loadingSpinner"></div>
+                    <p style="margin-top: 16px; color: #666;">正在分析医院数据并生成检查问题...</p>
+                </div>
+
+                <div id="questionList" class="question-list"></div>
+
+                <div id="recommendations" class="recommendations hidden">
+                    <h3>整改建议</h3>
+                    <ul id="recommendationsList"></ul>
+                </div>
+
+                <div style="text-align: center; margin-top: 24px;">
+                    <button class="btn" id="btnContinue" onclick="startNextInspection()">继续检查</button>
+                    <button class="btn btn-secondary" onclick="resetApp()">重新开始</button>
+                </div>
+            </div>
+
+            <!-- Report Tab -->
+            <div id="tabReport" class="tab-content">
+                <div id="fullReport" style="min-height: 300px; line-height: 1.8; color: #333;"></div>
+            </div>
+        </div>
+
+        <!-- Followup Interaction -->
+        <div id="stepFollowup" class="card hidden">
+            <h2>追问环节</h2>
+            <div id="followupQuestions"></div>
+            <div style="text-align: center; margin-top: 24px;">
+                <button class="btn" onclick="finishFollowup()">完成追问</button>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="card">
+            <h2>使用说明</h2>
+            <div style="line-height: 1.8; color: #555;">
+                <ol style="padding-left: 20px;">
+                    <li>上传医院数据（Excel 或 JSON 格式）</li>
+                    <li>系统将自动分析数据并生成检查问题</li>
+                    <li>查看问题列表，系统会展示风险评分</li>
+                    <li>可根据需要进行追问，深入检查</li>
+                    <li>导出检查报告</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

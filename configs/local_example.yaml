@@ -1,0 +1,22 @@
+# 本地模型配置示例（LLM studio / Ollama）
+# 复制此文件为 .env 并根据你的本地模型调整配置
+
+# LLM API 配置（Ollama）
+LLM_API_URL=http://localhost:11434/v1/chat/completions
+LLM_API_KEY=dummy
+LLM_MODEL=llama3
+
+# 或使用 LM Studio
+# LLM_API_URL=http://localhost:1234/v1/chat/completions
+# LLM_API_KEY=dummy
+# LLM_MODEL=your_model_name
+
+# 超时设置（秒）
+LLM_TIMEOUT=60
+LLM_MAX_RETRIES=3
+
+# 应用设置
+APP_HOST=0.0.0.0
+APP_PORT=8000
+DEBUG=false
+LOG_LEVEL=INFO

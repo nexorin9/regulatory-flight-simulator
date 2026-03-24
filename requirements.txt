@@ -1,0 +1,37 @@
+# Core Web Framework
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-dotenv>=1.0.0
+
+# LLM Integration
+openai>=1.0.0
+pydantic>=2.0.0
+
+# Data Processing
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+#templating
+jinja2>=3.1.0
+
+# Utilities
+aiofiles>=23.0.0
+python-multipart>=0.0.6
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+httpx>=0.25.0
+
+# Type Checking
+mypy>=1.7.0
+types-python-dateutil>=2.8.0
+
+# Export Formats
+# PDF export (using reportlab for native PDF generation)
+reportlab>=4.0.0
+# Word export
+python-docx>=1.1.0
+# HTML to PDF conversion (optional, requires system dependencies)
+# pdfkit>=1.0.0
+# weasyprint>=60.0
